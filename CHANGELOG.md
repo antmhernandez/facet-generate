@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### 🐛 Bug Fixes
+
+- **Kotlin: a variant named like its enum compiles when the enum has data.** In `enum Effect { Effect(u32), Other(String) }`, the variant `Effect` became a class named `Effect` inside the `sealed interface Effect`, and `kotlinc` rejected it. The class now gets a trailing underscore, so it is `Effect.Effect_`, as in C#. The bincode and JSON code use the new name. The bincode variant index and the JSON tag (`"Effect"`) do not change. An enum whose variants are all unit variants does not change. Two variants that become the same class, such as `Effect` and `Effect_` in `enum Effect`, are rejected before anything is written. A plugin can get the name from the new `kotlin::nested_variant_class_name`. The output for every other enum does not change [#303](https://github.com/redbadger/facet-generate/issues/303)
+
 ## [0.23.2] - 2026-12-20
 
 ### 🚀 Features
